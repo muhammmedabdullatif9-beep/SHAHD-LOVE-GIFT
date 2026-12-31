@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدية إلى شهد ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:white;text-align:center;
+ font-family:Tahoma,Arial,sans-serif;
+ background:radial-gradient(circle at top,#342052,#100d24 65%,#050510);
+ overflow-x:hidden
+}
+#stars{position:fixed;inset:0;pointer-events:none}
+.star-bg{
+ position:absolute;color:#fff;opacity:.8;
+ animation:twinkle 2s infinite alternate
+}
+@keyframes twinkle{to{opacity:.15;transform:scale(.6)}}
+section{
+ min-height:100vh;padding:35px 20px;
+ display:none;align-items:center;justify-content:center;
+ flex-direction:column;position:relative
+}
+section.active{display:flex}
+h1{font-size:30px;color:#ffe4fa}
+p{line-height:2;font-size:17px}
+.card{
+ width:min(100%,470px);padding:28px 22px;
+ border:1px solid #ffffff35;border-radius:25px;
+ background:#ffffff12;backdrop-filter:blur(12px);
+ box-shadow:0 0 35px #d56cbb25
+}
+input{
+ width:100%;padding:16px;border-radius:15px;
+ border:1px solid #e9a9dc;background:#fff;color:#38203c;
+ text-align:center;font-size:19px;margin:18px 0
+}
+button{
+ border:0;border-radius:30px;padding:14px 24px;
+ background:linear-gradient(120deg,#f4a8dc,#c77af5);
+ color:#32153c;font-size:17px;font-weight:bold;
+ cursor:pointer;margin:8px
+}
+button:active{transform:scale(.96)}
+.small{font-size:14px;color:#e9c9e9}
+.moon{font-size:65px;animation:float 3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-13px)}}
+.heart{
+ position:fixed;bottom:-30px;pointer-events:none;
+ animation:rise 5s linear forwards;z-index:10
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.hidden-star{
+ font-size:37px;background:none;color:#ffe8a8;
+ padding:12px;cursor:pointer
+}
+#message{
+ min-height:55px;color:#ffe4fa;font-size:18px;
+ line-height:2;margin-top:15px
+}
+.letter{
+ text-align:right;line-height:2.2;font-size:17px;
+ white-space:pre-line
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<section id="start" class="active">
+ <div class="card">
+  <div class="moon">🌙</div>
+  <p>تحت ضوء القمر وبين ملايين النجوم...</p>
+  <h1>هدية صغيرة لشهد ❤️</h1>
+  <p>بس قبل ما تفتحي المفاجأة، عندي سؤال إلك...</p>
+  <h1>شهد، بتحبيني؟ 🥺</h1>
+  <p class="small">اكتبي الجواب حتى تفتحي هديتك</p>
+  <input id="answer" placeholder="اكتبي جوابك هون...">
+  <button onclick="unlock()">افتحي هديتك ❤️</button>
+  <p id="error" class="small"></p>
+ </div>
+</section>
+
+<section id="gift">
+ <div class="card">
+  <div class="moon">💖</div>
+  <h1>يا أجمل صدفة بحياتي!</h1>
+  <p>عرفت إنك بتحبيني... بس لسه في مفاجآت مخبّاية إلك.</p>
+  <p>اضغطي على النجوم واكتشفي رسائلي ✨</p>
+  <div id="starButtons"></div>
+  <div id="message"></div>
+  <button onclick="showLetter()">افتحي رسالتك الخاصة 💌</button>
+  <button onclick="openSong()">🎵 شغّلي أغنيتنا</button>
+  <p class="small">كل نجمة مخبّاية فيها كلمة إلك...</p>
+ </div>
+</section>
+
+<section id="letter">
+ <div class="card">
+  <div class="moon">💌</div>
+  <h1>إلى شهد...</h1>
+  <div class="letter">
+يا شهد...
+
+يمكن ما بعرف عبّر كل يوم عن اللي بقلبي،
+بس بدي تعرفي إن وجودك بحياتي إله معنى كبير.
+
+إنتِ مو مجرد شخص بحبه،
+إنتِ فرحة بتجي من دون موعد،
+وابتسامة بتغيّر يوم كامل.
+
+بتمنى ضل سبب لضحكتك،
+وضل قريب من قلبك مهما بعدت المسافات.
+
+وإذا كان عندي أمنية بهاللحظة،
+فهي إنك تظلي مبسوطة،
+وإن الأيام الجاية تحمل إلنا أجمل الحكايات.
+
+بحبك يا شهد ❤️
+
+      من شخص اختارك من بين الكل...
+  </div>
+  <p>❤️ إلى الأبد ❤️</p>
+  <button onclick="celebrate()">اضغطي للمفاجأة الأخيرة 🎆</button>
+ </div>
+</section>
+
+<script>
+const messages=[
+ "إنتِ أجمل تفصيل صار بحياتي ❤️",
+ "ضحكتك عندي بتساوي الدنيا كلها 🌷",
+ "لو رجع فيني الزمن، رح اختارك من جديد 💗",
+ "وجودك لحاله بيخلّي كل شي أحلى ✨",
+ "إنتِ حكاية ما بدي إلها نهاية 🌙",
+ "قلبي اختارك، ولسه كل يوم بيختارك 💞"
+];
+
+const stars=document.getElementById("stars");
+for(let i=0;i<65;i++){
+ let s=document.createElement("span");
+ s.className="star-bg";
+ s.textContent="✦";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.fontSize=(8+Math.random()*13)+"px";
+ s.style.animationDelay=Math.random()*3+"s";
+ stars.appendChild(s);
+}
+
+function page(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function unlock(){
+ let a=document.getElementById("answer").value.trim().replace(/\s/g,"");
+ if(a==="بعشقك"){
+  page("gift");
+  hearts();
+ }else{
+  document.getElementById("error").textContent="مو هيك الجواب يا شهد 🥺 جربي مرة تانية";
+ }
+}
+
+const holder=document.getElementById("starButtons");
+messages.forEach((m,i)=>{
+ let b=document.createElement("button");
+ b.className="hidden-star";
+ b.textContent="⭐";
+ b.onclick=()=>{
+  document.getElementById("message").textContent=m;
+  hearts();
+  b.textContent="💖";
+ };
+ holder.appendChild(b);
+});
+
+function showLetter(){page("letter");hearts()}
+
+function hearts(){
+ for(let i=0;i<14;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.textContent=["❤️","💗","💕","✨","💖"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(18+Math.random()*24)+"px";
+  h.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+ }
+}
+
+function celebrate(){
+ for(let i=0;i<5;i++)setTimeout(hearts,i*350);
+ document.querySelector("#letter h1").textContent="بحبك يا شهد! ❤️🎆";
+}
+
+function openSong(){
+ window.open("https://vt.tiktok.com/YSJPvSqYMk/","_blank");
+}
+</script>
+</body>
+</html>
