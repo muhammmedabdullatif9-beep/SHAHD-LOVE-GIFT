@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى شهد | حكايتنا تحت النجوم ❤️</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#ffe3a0;--pink:#ffc5e9}
+body{
+ margin:0;background:#03030c;color:white;
+ font-family:Tahoma,Arial,sans-serif;text-align:center;
+ overflow-x:hidden
+}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bgstar{position:absolute;color:#fff;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+.scene{
+ min-height:100vh;display:none;position:relative;z-index:1;
+ padding:35px 18px;align-items:center;justify-content:center;
+ flex-direction:column;overflow:hidden
+}
+.scene.active{display:flex}
+.card{
+ width:min(100%,500px);padding:28px 20px;
+ border:1px solid #ffffff30;border-radius:25px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff04);
+ backdrop-filter:blur(12px);
+ box-shadow:0 0 50px #b16bdb20
+}
+h1{color:#ffe4f7;font-size:27px;line-height:1.7}
+p{line-height:2;font-size:17px}
+button{
+ border:1px solid #ffe4c4;border-radius:30px;
+ padding:14px 25px;margin:10px;
+ background:linear-gradient(120deg,#ffe4a8,#e5a9ee);
+ color:#29142f;font-size:17px;font-weight:bold
+}
+input{
+ width:100%;padding:16px;border-radius:15px;
+ border:1px solid #f4c5ed;text-align:center;
+ font-size:18px;margin:15px 0
+}
+.muted{color:#d6c5e8;font-size:14px}
+#meteor{
+ position:absolute;width:4px;height:130px;
+ background:linear-gradient(transparent,#fff,#ffe2a0);
+ box-shadow:0 0 25px #fff,0 0 45px #e8b8ff;
+ transform:rotate(35deg);top:110%;
+ left:48%;opacity:0
+}
+#meteor.go{animation:shoot 3s ease-in forwards}
+@keyframes shoot{
+ 0%{top:110%;left:48%;opacity:0}
+ 15%{opacity:1}
+ 100%{top:-30%;left:70%;opacity:0}
+}
+.blackhole{
+ width:180px;height:180px;border-radius:50%;
+ background:radial-gradient(circle,#000 35%,#14091e 48%,#9e58a0 58%,#f7d99b 63%,#542a82 69%,transparent 73%);
+ box-shadow:0 0 45px #b47adf,0 0 90px #a66acb;
+ animation:spin 9s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit{
+ position:absolute;width:235px;height:85px;
+ border:2px solid #ffe0a0;border-radius:50%;
+ transform:rotate(-28deg);box-shadow:0 0 15px #e8bd79
+}
+.date{color:#ffe2aa;letter-spacing:3px}
+.counter{
+ display:flex;gap:9px;justify-content:center;
+ flex-wrap:wrap;margin:20px 0
+}
+.unit{
+ width:75px;height:75px;border-radius:50%;
+ border:1px solid #f4d69c;display:flex;
+ align-items:center;justify-content:center;flex-direction:column;
+ background:#160f27;box-shadow:0 0 20px #c69a6530
+}
+.unit strong{font-size:22px;color:#ffe5aa}
+.unit small{font-size:11px;color:#e5d1ec}
+.day-hole{
+ width:145px;height:145px;border-radius:50%;
+ margin:15px auto;background:radial-gradient(circle,#000 45%,#502d68 62%,#e3b67c 68%,transparent 75%);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 35px #b67ad5
+}
+.day-hole strong{font-size:36px;color:#ffe5ae}
+#heartArea{width:310px;height:290px;position:relative;margin:15px auto}
+.star-point{
+ position:absolute;font-size:27px;color:#ffe7a3;
+ background:none;border:0;padding:5px;
+ filter:drop-shadow(0 0 8px #ffe4a0);
+ animation:twinkle 1.5s infinite alternate
+}
+.star-point.done{color:#fff}
+#heartLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#heartLines line{
+ stroke:#ffe5a0;stroke-width:2.5;
+ filter:drop-shadow(0 0 5px #ffdf91);
+ stroke-dasharray:400;stroke-dashoffset:400;
+ animation:draw .8s forwards
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+#starMessage{min-height:55px;color:#ffe7bc;line-height:2}
+#bigHeart{font-size:90px;filter:drop-shadow(0 0 25px #ffb5d9);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{transform:scale(1.16)}}
+.moon{
+ width:145px;height:145px;border-radius:50%;
+ background:radial-gradient(circle at 30% 30%,#fff9df,#d8c8a6 45%,#766c77 75%,#272033);
+ box-shadow:inset -20px -12px 30px #15111f,0 0 40px #ffe8b0;
+ position:relative
+}
+.moon-orbit{
+ position:absolute;width:230px;height:75px;
+ border:1px solid #e6d4a1;border-radius:50%;
+ transform:rotate(35deg);animation:spin 8s linear infinite
+}
+.moon-orbit.two{transform:rotate(-35deg);animation-direction:reverse}
+.song-wrap{position:relative;width:250px;height:230px;display:flex;align-items:center;justify-content:center;margin:10px auto}
+.letter{text-align:right;line-height:2.3;white-space:pre-line;font-size:17px}
+.fade{animation:fade 1.2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<section class="scene active" id="s0">
+ <div class="card fade">
+  <h1>إلى شهد ❤️</h1>
+  <p>قبل ما تفتحي هديتك، عندي سؤال صغير...</p>
+  <h1>بتحبيني؟ 🥺</h1>
+  <p class="muted">اكتبي جوابك حتى تبدأ حكايتنا</p>
+  <input id="answer" placeholder="اكتبي جوابك هون">
+  <button onclick="unlock()">بعشقك ❤️</button>
+  <p id="error" class="muted"></p>
+ </div>
+</section>
+
+<section class="scene" id="s1">
+ <div id="meteor"></div>
+ <h1>استعدّي يا شهد...</h1>
+ <p>رح ناخدك برحلة بين النجوم ✨</p>
+</section>
+
+<section class="scene" id="s2">
+ <div class="blackhole"></div>
+ <h1 class="fade">كل عام وأنتِ بخير يا شهد ❤️</h1>
+ <p class="date">2027 / 1 / 1</p>
+ <button onclick="showScene('s3')">تابعي رحلتنا ✨</button>
+</section>
+
+<section class="scene" id="s3">
+ <div class="card">
+  <p>من أول يوم جمعنا...</p>
+  <h1>25 / 05 / 2026</h1>
+  <div class="day-hole"><strong id="days">0</strong></div>
+  <p>يوم مرّ من أول لقاء</p>
+  <div class="counter">
+   <div class="unit"><strong id="hours">00</strong><small>ساعة</small></div>
+   <div class="unit"><strong id="minutes">00</strong><small>دقيقة</small></div>
+   <div class="unit"><strong id="seconds">00</strong><small>ثانية</small></div>
+  </div>
+  <p class="muted">وكل ثانية بعدها صارت ذكرى حلوة ❤️</p>
+  <button onclick="showScene('s4')">في مفاجأة إلك 🌟</button>
+ </div>
+</section>
+
+<section class="scene" id="s4">
+ <div class="card">
+  <h1>تعرفي يا شهد؟</h1>
+  <p>المسي كل نجمة بتلمع... وكل نجمة مخبّاية فيها رسالة إلك ❤️</p>
+  <div id="heartArea">
+   <svg id="heartLines"></svg>
+  </div>
+  <div id="starMessage">المسي أول نجمة ✨</div>
+  <p id="progress" class="muted">0 من 10 نجوم</p>
+ </div>
+</section>
+
+<section class="scene" id="s5">
+ <div class="card fade">
+  <div id="bigHeart">💛</div>
+  <h1>بتعرفي إني بحبك؟</h1>
+  <p>كل نجمة هون بتشهد على شي بقلبي إلك...</p>
+  <button onclick="showScene('s6')">كمّلي يا حلوة 🌙</button>
+ </div>
+</section>
+
+<section class="scene" id="s6">
+ <div class="card">
+  <h1>أغنية لكِ يا شهد</h1>
+  <div class="song-wrap">
+   <div class="moon-orbit"></div>
+   <div class="moon-orbit two"></div>
+   <div class="moon"></div>
+  </div>
+  <p>تحت ضوء القمر... هاي أغنيتنا ❤️</p>
+  <button id="playBtn" onclick="playSong()">▶ تشغيل أغنيتنا</button>
+  <p class="muted" id="songStatus">لحظة من حكايتنا ما بتننسى</p>
+  <button onclick="showScene('s7')">رسالتي الأخيرة إلك 💌</button>
+ </div>
+</section>
+
+<section class="scene" id="s7">
+ <div class="card">
+  <h1>إلى شهد...</h1>
+  <div class="letter">
+يا شهد...
+
+يمكن ما بعرف عبّر كل يوم عن اللي بقلبي،
+بس بدي تعرفي إن وجودك بحياتي إله معنى كبير.
+
+إنتِ مو مجرد شخص بحبه،
+إنتِ فرحة بتجي من دون موعد،
+وابتسامة بتغيّر يوم كامل.
+
+من أول لقاء بتاريخ 25/05/2026،
+بلّشت ذكرى بتمنى تضل تكبر معنا.
+
+بتمنى ضل سبب لضحكتك،
+وضل قريب من قلبك مهما بعدت المسافات.
+
+وإذا كان عندي أمنية بهاللحظة،
+فهي إنك تظلي مبسوطة،
+وإن الأيام الجاية تحمل إلنا أجمل الحكايات.
+
+بحبك يا شهد ❤️
+
+من شخص اختارك من بين الكل...
+  </div>
+  <h1>❤️ إلى الأبد ❤️</h1>
+  <button onclick="celebrate()">المفاجأة الأخيرة 🎆</button>
+  <p id="finalMessage"></p>
+ </div>
+</section>
+
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<110;i++){
+ const s=document.createElement('span');
+ s.className='bgstar';s.textContent='✦';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.fontSize=(5+Math.random()*12)+'px';
+ s.style.animationDelay=Math.random()*3+'s';
+ sky.appendChild(s);
+}
+function showScene(id){
+ document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+function unlock(){
+ const a=document.getElementById('answer').value.trim().replace(/\s/g,'');
+ if(a==='بعشقك'){
+  showScene('s1');
+  const m=document.getElementById('meteor');
+  m.classList.remove('go');void m.offsetWidth;m.classList.add('go');
+  setTimeout(()=>showScene('s2'),3200);
+ }else{
+  document.getElementById('error').textContent='جربي مرة تانية يا شهد 🥺';
+ }
+}
+const firstDate=new Date(2026,4,25,0,0,0);
+function updateCounter(){
+ let diff=Math.max(0,Date.now()-firstDate.getTime());
+ const totalSeconds=Math.floor(diff/1000);
+ document.getElementById('days').textContent=Math.floor(totalSeconds/86400);
+ document.getElementById('hours').textContent=String(Math.floor(totalSeconds%86400/3600)).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(Math.floor(totalSeconds%3600/60)).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(totalSeconds%60).padStart(2,'0');
+}
+updateCounter();setInterval(updateCounter,1000);
+
+const msgs=[
+'إنتِ أجمل تفصيل صار بحياتي ❤️',
+'ضحكتك عندي بتساوي الدنيا كلها 🌷',
+'لو رجع فيني الزمن رح اختارك من جديد 💗',
+'وجودك لحاله بيخلّي كل شي أحلى ✨',
+'إنتِ حكاية ما بدي إلها نهاية 🌙',
+'قلبي اختارك ولسه كل يوم بيختارك 💞',
+'كل لحظة معك إلها معنى مختلف 💌',
+'إنتِ النور اللي بيفرق بليلي ⭐',
+'بتمنى كل أحلامك تصير حقيقة 🌸',
+'بحبك أكتر من كل الكلام ❤️'
+];
+const coords=[
+[155,25],[110,8],[65,25],[35,75],[65,120],
+[155,155],[245,120],[275,75],[200,8],[155,25]
+];
+// قلب مرسوم بالنجوم بتوزيع يدوي
+const positions=[
+[155,30],[105,15],[55,35],[25,85],[65,145],
+[155,220],[245,145],[285,85],[255,35],[205,15]
+];
+const area=document.getElementById('heartArea');
+const svg=document.getElementById('heartLines');
+let completed=[];
+positions.forEach((pos,i)=>{
+ const b=document.createElement('button');
+ b.className='star-point';b.textContent='✦';
+ b.style.left=(pos[0]-15)+'px';b.style.top=(pos[1]-15)+'px';
+ b.onclick=()=>touchStar(i,b);
+ area.appendChild(b);
+});
+function touchStar(i,b){
+ if(completed.includes(i))return;
+ completed.push(i);b.classList.add('done');b.textContent='★';
+ document.getElementById('starMessage').textContent=msgs[i];
+ document.getElementById('progress').textContent=completed.length+' من 10 نجوم';
+ if(completed.length>1){
+  const a=positions[completed[completed.length-2]];
+  const c=positions[i];
+  const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1',a[0]);line.setAttribute('y1',a[1]);
+  line.setAttribute('x2',c[0]);line.setAttribute('y2',c[1]);
+  svg.appendChild(line);
+ }
+ if(completed.length===10){
+  document.getElementById('starMessage').textContent='اكتمل قلبنا يا شهد... ❤️';
+  setTimeout(()=>showScene('s5'),1800);
+ }
+}
+let song;
+function playSong(){
+ if(!song){
+  song=new Audio('our-song.mp3');
+  song.loop=true;
+ }
+ song.play().then(()=>{
+  document.getElementById('songStatus').textContent='أغنيتنا عم تعزف... ❤️';
+  document.getElementById('playBtn').textContent='🎵 الأغنية تعمل';
+ }).catch(()=>{
+  document.getElementById('songStatus').textContent='لازم نضيف ملف الأغنية باسم our-song.mp3 إلى GitHub أولاً.';
+ });
+}
+function celebrate(){
+ document.getElementById('finalMessage').textContent='وإذا سألتيني شو أحلى شي صار معي؟ رح جاوبك: إنتِ يا شهد. بحبك ❤️✨';
+ for(let i=0;i<30;i++){
+  const h=document.createElement('span');
+  h.textContent=['❤️','💗','✨','💛'][Math.floor(Math.random()*4)];
+  h.style.position='fixed';h.style.left=Math.random()*100+'%';
+  h.style.bottom='-30px';h.style.fontSize=(20+Math.random()*20)+'px';
+  h.style.zIndex='20';h.style.pointerEvents='none';
+  document.body.appendChild(h);
+  h.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-100vh)',opacity:0}],{duration:3000+Math.random()*2000});
+  setTimeout(()=>h.remove(),5500);
+ }
+}
+</script>
+</body>
+</html>
